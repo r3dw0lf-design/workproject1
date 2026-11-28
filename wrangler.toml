@@ -4,4 +4,4 @@ pages_build_output_dir = "public"
 
 [[kv_namespaces]]
 binding = "EXPENSES"
-id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
+id = "a4fe2f14fefd49eb94698964d04f0a93"
