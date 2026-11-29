@@ -68,6 +68,7 @@ async function api(request, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/api/geo') return new Response(JSON.stringify({ country: (request.cf && request.cf.country) || null }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     if (pathname.startsWith('/api/')) return api(request, env);
     return env.ASSETS.fetch(request);
   },

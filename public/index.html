@@ -182,15 +182,102 @@ li:hover{padding-left:6px}
 .bub{position:fixed;z-index:30;pointer-events:none;border-radius:50%;border:1.5px solid var(--ac);background:radial-gradient(circle at 30% 30%,#fffb,#fff0 70%)}
 @media print{.waves,#toasts{display:none}*{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== CURRENCY & SETTINGS ===== */
+@keyframes drawer{from{transform:translateX(100%)}}
+@keyframes drawerout{to{transform:translateX(100%)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes sheetout{to{transform:translateY(100%)}}
+@keyframes rise3{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.4}100%{transform:translateY(-170px) rotate(var(--r));opacity:0}}
+@keyframes sheen{40%,100%{transform:translateX(120%)}}
+@keyframes flip{from{transform:rotateY(-200deg) scale(.4);opacity:0}}
+@keyframes radar{from{transform:scale(.3);opacity:.9}to{transform:scale(1.7);opacity:0}}
+@keyframes pinDrop{from{transform:translateY(-46px) scale(.3);opacity:0}}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes bar{from{transform:scaleY(0)}}
+.setbtn{display:inline-flex;align-items:center;gap:8px}
+.setbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s var(--spring)}
+.setbtn:hover svg{transform:rotate(150deg)}
+.sov{position:fixed;inset:0;z-index:50;background:#06222e8c;backdrop-filter:blur(6px);display:flex;justify-content:flex-end;animation:fade .3s ease backwards}
+.sov.closing{animation:fadeout .3s ease forwards;pointer-events:none}
+.sp{width:min(470px,100%);height:100%;background:var(--bg);display:flex;flex-direction:column;box-shadow:-30px 0 80px -20px #0009;animation:drawer .65s var(--ease) backwards;overflow:hidden}
+.sov.closing .sp{animation:drawerout .32s var(--ease) forwards}
+.sp-head{position:relative;overflow:hidden;color:#fff;padding:26px 26px 30px;flex:none;background:radial-gradient(ellipse 70% 120% at 90% 0%,#2bb6c2aa,transparent 60%),linear-gradient(160deg,#0a3a4c,#0b6e7e 60%,#38b2b9);animation:sea 10s ease-in-out infinite alternate}
+.sp-head small{display:block;letter-spacing:.28em;text-transform:uppercase;font-size:11px;opacity:.85;font-weight:500}
+.sp-head h2{font-size:36px;margin-top:6px;position:relative}
+.sp-head small{position:relative}
+.sp-x{position:absolute;right:16px;top:16px;z-index:2;color:#fff!important;border:1px solid #ffffff66!important;border-radius:50%!important;width:36px;height:36px;display:grid;place-items:center;padding:0!important;font-size:15px}
+.sp-x:hover{transform:rotate(90deg);background:#ffffff26!important}
+.fl{position:absolute;bottom:-30px;left:var(--x);font:600 var(--s)/1 var(--serif);color:#fff;opacity:0;animation:rise3 var(--d) linear var(--l) infinite;pointer-events:none}
+.sp-body{flex:1;overflow-y:auto;padding:0 20px 34px;scroll-behavior:smooth;overscroll-behavior:contain}
+.chero{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px;margin:20px 0 12px;box-shadow:var(--sh);position:relative;overflow:hidden;animation:rise .7s .15s var(--ease) backwards}
+.chero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff44 50%,transparent 70%);transform:translateX(-120%);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+.cname{font:600 24px/1.15 var(--serif)}
+.ccode{color:var(--mut);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
+.cprev{grid-column:1/-1;font:500 38px/1.1 var(--serif);color:var(--ac);padding-top:10px;border-top:1px dashed var(--ln);margin-top:8px}
+.cb{--h:190;--fz:19px;--k:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;background:linear-gradient(135deg,hsl(var(--h) 65% 40%),hsl(calc(var(--h) + 30) 70% 56%));color:#fff;font:600 calc(var(--fz)*var(--k))/1 var(--serif);box-shadow:0 6px 14px -6px hsl(var(--h) 70% 30%/.8),inset 0 1px 0 #ffffff55;perspective:200px}
+.cb[data-l="2"]{--k:.8}.cb[data-l="3"]{--k:.62}.cb[data-l="4"]{--k:.5}
+.cb.big{width:66px;height:66px;--fz:30px}
+.cb.flip{animation:flip .9s var(--spring)}
+.auto{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;margin-bottom:10px;animation:rise .7s .25s var(--ease) backwards}
+.auto b{font-weight:500}
+.auto small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.sw{width:54px;height:30px;border-radius:99px;border:0;background:#9bb0b8;position:relative;cursor:pointer;flex:none;padding:0;transition:background .35s var(--ease),transform .25s var(--spring)}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;transition:transform .5s var(--spring),width .25s var(--spring)}
+.sw.on{background:var(--ac)}
+.sw.on i{transform:translateX(24px)}
+.sw:active i{width:31px}
+.sw.on:active i{transform:translateX(17px)}
+.geo{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--ac2);margin-bottom:6px;font-size:14px;animation:rise .7s .33s var(--ease) backwards}
+.geo .t{flex:1;line-height:1.3;min-width:0}
+.geo .ghost{padding:7px 12px;font-size:11px}
+.radar{position:relative;width:34px;height:34px;flex:none;display:grid;place-items:center}
+.radar i{position:absolute;inset:0;border:2px solid var(--ac);border-radius:50%;opacity:0;animation:radar 3.4s ease-out infinite}
+.radar i:nth-child(2){animation-delay:1.1s}.radar i:nth-child(3){animation-delay:2.2s}
+.geo.scan .radar i{animation-duration:1.4s}
+.geo.scan .radar i:nth-child(2){animation-delay:.45s}.geo.scan .radar i:nth-child(3){animation-delay:.9s}
+.radar svg,.pinbig svg{fill:var(--ac);position:relative}
+.radar svg{width:18px;height:18px}
+.geo.found .radar svg{animation:pinDrop .8s var(--spring)}
+.csearch{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 8px}
+.csearch label{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:2px 18px;transition:box-shadow .35s,border-color .35s}
+.csearch label:focus-within{border-color:var(--ac);box-shadow:0 0 0 4px #38b2b933}
+.csearch svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .45s var(--spring),stroke .3s;flex:none}
+.csearch label:focus-within svg{stroke:var(--ac);transform:scale(1.2) rotate(-10deg)}
+.csearch input{flex:1;border:0!important;background:none!important;padding:11px 0;outline:0}
+.clist h4{margin:16px 4px 6px;font:500 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-radius:14px;padding:9px 10px;cursor:pointer;position:relative;animation:slide .45s var(--ease) backwards;animation-delay:calc(var(--i,0)*28ms)}
+.crow:hover{background:var(--ac2);transform:translateX(5px)}
+.crow .ct{flex:1;min-width:0;display:grid}
+.crow .ct b{font-weight:600;letter-spacing:.07em}
+.crow .ct small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cs{color:var(--mut);font:500 18px var(--serif)}
+.crow .ck{width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .55s var(--ease)}
+.crow.sel{background:var(--ac2)}
+.crow.sel .ck{stroke-dashoffset:0}
+.crow.sel::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:var(--ac);animation:bar .45s var(--spring)}
+.cnone{text-align:center;padding:44px 10px;color:var(--mut);animation:rise .5s var(--ease) backwards}
+.cnone svg{width:64px;height:64px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;animation:float 3.5s ease-in-out infinite}
+.cmd{text-align:center;justify-items:center;max-width:400px}
+.pinbig{position:relative;width:96px;height:96px;display:grid;place-items:center}
+.pinbig i{position:absolute;inset:0;border:2px solid var(--ac);border-radius:50%;opacity:0;animation:radar 2.4s ease-out infinite}
+.pinbig i:nth-child(2){animation-delay:.8s}.pinbig i:nth-child(3){animation-delay:1.6s}
+.pinbig svg{width:46px;height:46px;animation:pinDrop .9s var(--spring) backwards,bob 3s ease-in-out .9s infinite}
+.cmd h3{flex:none;font-size:28px;animation:rise .6s .2s var(--ease) backwards}
+.cmd p{margin:0;animation:rise .6s .3s var(--ease) backwards}
+.cdbig{display:flex;align-items:center;gap:14px;background:var(--ac2);border-radius:16px;padding:12px 22px;text-align:left;animation:pop .8s .4s var(--spring) backwards}
+.cdbig b{display:block;font:600 26px/1.1 var(--serif)}
+.cdbig small{color:var(--mut)}
+.cmd .row{justify-content:center;animation:rise .6s .5s var(--ease) backwards}
+@media(max-width:600px){.sov{align-items:flex-end}.sp{height:92%;border-radius:24px 24px 0 0;animation-name:sheet}.sov.closing .sp{animation-name:sheetout}}
 </style></head>
 <body><div class="waves" aria-hidden="true"><div class="bubbles" id="bubbles"></div><i></i><i></i></div><div class="wrap" id="app"></div>
 <script>
 const app=document.getElementById('app');
-const CUR='₹';
+let CUR={code:'INR',sym:'₹',dig:2},CURF=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MS=MN.map(m=>m.slice(0,3));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>CUR+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const money=n=>CUR.sym+(/^[A-Za-z]/.test(CUR.sym)?'\u00a0':'')+CURF.format(Number(n));
 const pad=n=>String(n).padStart(2,'0');
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const now=new Date(), curYM=now.getFullYear()+'-'+pad(now.getMonth()+1);
@@ -255,7 +342,7 @@ function afterRender(){
   const st=(sel,cap)=>app.querySelectorAll(sel).forEach((el,i)=>el.style.setProperty('--i',Math.min(i,cap)));
   app.classList.toggle('enter',ENTER);
   st('.card',8);st('.cal button',31);st('.stat',4);st('.bars i',12);st('tbody tr',14);st('li',16);st('.chips .chip',10);
-  runNums(ENTER);S.fresh=null;ENTER=false;
+  runNums(ENTER);S.fresh=null;ENTER=false;if(S.cpop&&S.data)setTimeout(showDetected,900);
 }
 function toast(msg,kind='check',sub){
   let h=document.getElementById('toasts');if(!h){h=document.createElement('div');h.id='toasts';document.body.appendChild(h)}
@@ -296,7 +383,315 @@ document.addEventListener('pointerdown',e=>{
   for(let i=0;i<16;i++){const b=document.createElement('b');
     b.style.cssText=`--x:${Math.random()*100}%;--s:${6+Math.random()*20}px;--d:${8+Math.random()*10}s;--l:-${Math.random()*14}s;--dx:${(Math.random()-.5)*60}px`;h.appendChild(b)}})();
 
+// ===== currencies, location & settings =====
+const CURRENCY_DATA=`AED AE
+AFN AF
+ALL AL
+AMD AM
+AOA AO
+ARS AR
+AUD AU CX CC HM KI NF NR TV
+AWG AW
+AZN AZ
+BAM BA
+BBD BB
+BDT BD
+BHD BH
+BIF BI
+BMD BM
+BND BN
+BOB BO
+BRL BR
+BSD BS
+BTN BT
+BWP BW
+BYN BY
+BZD BZ
+CAD CA
+CDF CD
+CHF CH LI
+CLP CL
+CNY CN
+COP CO
+CRC CR
+CUP CU
+CVE CV
+CZK CZ
+DJF DJ
+DKK DK GL FO
+DOP DO
+DZD DZ
+EGP EG
+ERN ER
+ETB ET
+EUR AD AT AX BE BG BL CY DE EE ES FI FR GF GP GR HR IE IT LT LU LV MC ME MF MQ MT NL PM PT RE SI SK SM TF VA XK YT
+FJD FJ
+FKP FK
+GBP GB GG GS IM JE
+GEL GE
+GHS GH
+GIP GI
+GMD GM
+GNF GN
+GTQ GT
+GYD GY
+HKD HK
+HNL HN
+HTG HT
+HUF HU
+IDR ID
+ILS IL PS
+INR IN
+IQD IQ
+IRR IR
+ISK IS
+JMD JM
+JOD JO
+JPY JP
+KES KE
+KGS KG
+KHR KH
+KMF KM
+KPW KP
+KRW KR
+KWD KW
+KYD KY
+KZT KZ
+LAK LA
+LBP LB
+LKR LK
+LRD LR
+LSL LS
+LYD LY
+MAD MA EH
+MDL MD
+MGA MG
+MKD MK
+MMK MM
+MNT MN
+MOP MO
+MRU MR
+MUR MU
+MVR MV
+MWK MW
+MXN MX
+MYR MY
+MZN MZ
+NAD NA
+NGN NG
+NIO NI
+NOK NO SJ BV
+NPR NP
+NZD NZ CK NU PN TK
+OMR OM
+PAB PA
+PEN PE
+PGK PG
+PHP PH
+PKR PK
+PLN PL
+PYG PY
+QAR QA
+RON RO
+RSD RS
+RUB RU
+RWF RW
+SAR SA
+SBD SB
+SCR SC
+SDG SD
+SEK SE
+SGD SG
+SHP SH
+SLE SL
+SOS SO
+SRD SR
+SSP SS
+STN ST
+SYP SY
+SZL SZ
+THB TH
+TJS TJ
+TMT TM
+TND TN
+TOP TO
+TRY TR
+TTD TT
+TWD TW
+TZS TZ
+UAH UA
+UGX UG
+USD US AS BQ EC FM GU IO MH MP PR PW SV TC TL UM VG VI
+UYU UY
+UZS UZ
+VES VE
+VND VN
+VUV VU
+WST WS
+XAF CM CF CG GA GQ TD
+XCD AG AI DM GD KN LC MS VC
+XCG CW SX
+XOF BF BJ CI GW ML NE SN TG
+XPF NC PF WF
+YER YE
+ZAR ZA
+ZMW ZM
+ZWG ZW`;
+const CD={},C2C={};
+CURRENCY_DATA.split('\n').forEach(r=>{const [c,...cs]=r.trim().split(/\s+/);CD[c]={code:c,cs};cs.forEach(x=>{if(!C2C[x])C2C[x]=c})});
+const POP=['INR','USD','EUR','GBP','MVR','AED','SAR','LKR','NPR','PKR','BDT','SGD','MYR','AUD','CAD','JPY','CNY','CHF'].filter(c=>CD[c]);
+const FALLN={MVR:'Maldivian Rufiyaa',XCG:'Caribbean Guilder',ZWG:'Zimbabwe Gold',SLE:'Sierra Leonean Leone',STN:'São Tomé & Príncipe Dobra',MRU:'Mauritanian Ouguiya',VES:'Venezuelan Bolívar'};
+const SYMO={MVR:'Rf',XCG:'Cg',ZWG:'ZiG'};
+let dnC=null,dnR=null;try{dnC=new Intl.DisplayNames(['en'],{type:'currency'});dnR=new Intl.DisplayNames(['en'],{type:'region'})}catch{}
+const symCache={};
+function cName(c){let n=null;try{n=dnC&&dnC.of(c)}catch{}return (!n||n===c)?(FALLN[c]||c):n}
+function rName(cc){try{return(dnR&&dnR.of(cc))||cc}catch{return cc}}
+function cSym(c){
+  if(symCache[c])return symCache[c];let s=SYMO[c];
+  if(!s){try{const p=new Intl.NumberFormat('en',{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).formatToParts(0).find(x=>x.type==='currency');s=p&&p.value}catch{}}
+  return symCache[c]=s||c;
+}
+function applyCur(code,persist=true){
+  if(!CD[code])code='INR';
+  let dig=2;try{dig=new Intl.NumberFormat('en',{style:'currency',currency:code}).resolvedOptions().maximumFractionDigits}catch{}
+  CUR={code,sym:cSym(code),dig};
+  CURF=new Intl.NumberFormat(code==='INR'?'en-IN':'en-US',{minimumFractionDigits:0,maximumFractionDigits:Math.min(dig,2)});
+  if(persist)store.set('et_cur',code);
+  document.querySelectorAll('.setbtn span').forEach(e=>e.textContent=code);
+}
+const CS={auto:store.get('et_auto')!=='0',country:store.get('et_geo'),detecting:false};
+if(CS.country&&!C2C[CS.country])CS.country=null;
+applyCur(store.get('et_cur')||'INR',false);
+let ALL=null;
+function ensureAll(){
+  if(ALL)return ALL;
+  return ALL=Object.values(CD).map(c=>{const name=cName(c.code),sym=cSym(c.code);
+    return{code:c.code,name,sym,hay:(c.code+' '+name+' '+sym+' '+c.cs.map(rName).join(' ')).toLowerCase()}}).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function badge(code,cls=''){
+  let h=0;for(const ch of code)h=(h*31+ch.charCodeAt(0))%140;
+  const s=cSym(code);return `<span class="cb ${cls}" data-l="${Math.min(s.length,4)}" style="--h:${h+160}">${esc(s)}</span>`;
+}
+async function detectCountry(){
+  try{
+    const ac=new AbortController(),t=setTimeout(()=>ac.abort(),3500);
+    const r=await fetch('/api/geo',{signal:ac.signal,cache:'no-store'});clearTimeout(t);
+    if(r.ok){const j=await r.json();if(j.country&&C2C[j.country])return{cc:j.country}}
+  }catch{}
+  for(const l of (navigator.languages||[navigator.language||''])){
+    const m=/[-_]([A-Za-z]{2})\b/.exec(l);if(m&&C2C[m[1].toUpperCase()])return{cc:m[1].toUpperCase()};
+  }
+  return null;
+}
+async function autoDetect(manual){
+  CS.detecting=true;syncSettings();
+  const t0=Date.now(),d=await detectCountry();
+  if(manual&&Date.now()-t0<1300)await new Promise(r=>setTimeout(r,1300-(Date.now()-t0)));
+  CS.detecting=false;
+  if(!d){syncSettings();if(manual)toast('Couldn’t detect your location','trash','Pick a currency from the list');return}
+  const moved=CS.country!==d.cc;CS.country=d.cc;store.set('et_geo',d.cc);
+  const code=C2C[d.cc],changed=code!==CUR.code,first=!store.get('et_cur');
+  if(CS.auto){
+    applyCur(code);
+    if(changed){ENTER=true;render()}
+    if(first||(changed&&!manual))S.cpop={cc:d.cc,code};
+    else if(manual)toast(changed?'Currency updated':'Location confirmed',rName(d.cc)+' · '+code);
+  }else if(manual)toast('You’re in '+rName(d.cc),'check','Turn on auto-detect to use '+code);
+  syncSettings();
+  if(moved&&SP)renderList(SP.querySelector('.csearch input').value);
+  if(S.cpop&&S.data)setTimeout(showDetected,400);
+}
+function pickCur(code,el){
+  CS.auto=false;store.set('et_auto','0');applyCur(code);
+  ENTER=true;render();
+  celebrate(el,'Currency set to '+code,cName(code));
+  syncSettings();
+}
+function setAuto(on){
+  CS.auto=on;store.set('et_auto',on?'1':'0');syncSettings();
+  if(on)autoDetect(true);
+}
+let SP=null;
+const PIN='<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>';
+function renderList(q=''){
+  if(!SP)return;
+  const box=SP.querySelector('.clist'),all=ensureAll();q=q.trim().toLowerCase();let i=0,html='';
+  const row=c=>`<button class="crow${c.code===CUR.code?' sel':''}" data-c="${c.code}" style="--i:${Math.min(i++,16)}">${badge(c.code)}<span class="ct"><b>${c.code}</b><small>${esc(c.name)}</small></span><span class="cs">${esc(c.sym)}</span><svg class="ck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>`;
+  const by=c=>all.find(x=>x.code===c);
+  if(!q){
+    const sg=CS.country&&C2C[CS.country];
+    if(sg)html+=`<h4>Suggested for your location</h4>`+row(by(sg));
+    html+=`<h4>Popular</h4>`+POP.map(c=>row(by(c))).join('')+`<h4>All currencies · ${all.length}</h4>`+all.map(row).join('');
+  }else{
+    const m=all.filter(c=>c.hay.includes(q));
+    html=m.length?`<h4>${m.length} result${m.length>1?'s':''}</h4>`+m.map(row).join(''):`<div class="cnone"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5"/></svg><p>No currency found for “${esc(q)}”</p></div>`;
+  }
+  box.innerHTML=html;
+}
+function syncSettings(){
+  if(!SP)return;
+  const bw=SP.querySelector('#spB');
+  if(bw.dataset.c!==CUR.code){
+    const first=!bw.dataset.c;bw.dataset.c=CUR.code;bw.innerHTML=badge(CUR.code,'big'+(first?'':' flip'));
+    SP.querySelector('#spN').textContent=cName(CUR.code);
+    SP.querySelector('#spC').textContent=CUR.code+' · '+CUR.sym;
+  }
+  countTo(SP.querySelector('#spP'),0,12345,900);
+  const sw=SP.querySelector('.sw');sw.classList.toggle('on',CS.auto);sw.setAttribute('aria-checked',CS.auto);
+  const g=SP.querySelector('.geo');g.classList.toggle('scan',CS.detecting);g.classList.toggle('found',!!CS.country&&!CS.detecting);
+  SP.querySelector('#spG').innerHTML=CS.detecting?'Scanning for your location…':CS.country?`You’re in <b>${esc(rName(CS.country))}</b> · ${C2C[CS.country]}`:'Location not detected yet';
+  SP.querySelectorAll('.crow').forEach(r=>r.classList.toggle('sel',r.dataset.c===CUR.code));
+}
+function openSettings(){
+  if(SP)return;
+  const o=document.createElement('div');o.className='sov';
+  const fl=['₹','$','€','£','¥','Rf','₩','₺','฿','₫','₦','د.إ'].map(s=>`<span class="fl" style="--x:${Math.random()*92}%;--s:${20+Math.random()*26}px;--d:${6+Math.random()*6}s;--l:-${Math.random()*8}s;--r:${(Math.random()-.5)*60}deg">${s}</span>`).join('');
+  o.innerHTML=`<aside class="sp" role="dialog" aria-label="Settings">
+    <div class="sp-head">${fl}<small>Preferences</small><h2>Settings</h2><button class="ic sp-x" aria-label="Close">✕</button></div>
+    <div class="sp-body">
+      <div class="chero"><div id="spB"></div><div><div class="cname" id="spN"></div><div class="ccode" id="spC"></div></div><div class="cprev" id="spP"></div></div>
+      <div class="auto"><div><b>Auto-detect from my location</b><small>Uses your connection’s country — no GPS and no permission pop-ups.</small></div><button class="sw" role="switch" aria-label="Auto-detect currency"><i></i></button></div>
+      <div class="geo"><span class="radar"><i></i><i></i><i></i><svg viewBox="0 0 24 24">${PIN}</svg></span><span class="t" id="spG"></span><button class="ghost" id="spD">Detect again</button></div>
+      <div class="csearch"><label><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" placeholder="Search currency, country or symbol…" autocomplete="off" aria-label="Search currencies"></label></div>
+      <div class="clist"></div>
+    </div></aside>`;
+  document.body.appendChild(o);document.body.style.overflow='hidden';SP=o;
+  const inp=o.querySelector('.csearch input');
+  o.addEventListener('click',e=>{
+    if(e.target===o||e.target.closest('.sp-x'))return closeSettings();
+    const r=e.target.closest('.crow');if(r)return pickCur(r.dataset.c,r);
+    if(e.target.closest('.sw'))return setAuto(!CS.auto);
+    if(e.target.closest('#spD'))autoDetect(true);
+  });
+  let tm;inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{renderList(inp.value);o.querySelector('.sp-body').scrollTo({top:0})},120)});
+  renderList();syncSettings();
+  if(innerWidth>700)setTimeout(()=>inp.focus({preventScroll:true}),650);
+}
+function closeSettings(){
+  if(!SP)return;const o=SP;SP=null;o.classList.add('closing');document.body.style.overflow='';setTimeout(()=>o.remove(),340);
+}
+function closeDet(){const o=document.querySelector('.ov.cdet');if(!o)return;o.classList.add('closing');setTimeout(()=>o.remove(),260)}
+function showDetected(){
+  if(!S.cpop||!S.data||SP||document.querySelector('.ov.cdet'))return;
+  const{cc,code}=S.cpop;S.cpop=null;
+  const o=document.createElement('div');o.className='ov cdet';
+  o.innerHTML=`<div class="md cmd" role="dialog" aria-label="Location detected">
+    <div class="pinbig"><i></i><i></i><i></i><svg viewBox="0 0 24 24">${PIN}</svg></div>
+    <h3>Location detected</h3>
+    <p class="mut">Looks like you’re in <b>${esc(rName(cc))}</b>. We’ve set your currency automatically.</p>
+    <div class="cdbig">${badge(code,'big')}<div><b>${code}</b><small>${esc(cName(code))}</small></div></div>
+    <div class="row"><button class="pri" data-ok>Sounds good</button><button class="ghost" data-chg>Change currency</button></div></div>`;
+  document.body.appendChild(o);
+  o.addEventListener('click',e=>{
+    if(e.target.closest('[data-ok]')){celebrate(e.target.closest('[data-ok]'),'All set',code+' · '+cName(code));closeDet()}
+    else if(e.target.closest('[data-chg]')){closeDet();setTimeout(openSettings,200)}
+    else if(e.target===o)closeDet();
+  });
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSettings();closeDet()}});
+
 const act={
+  settings(){openSettings()},
   async addE(d,el){const inp=document.getElementById('newE');const n=(d.name||inp.value).trim();if(!n)return;
     const id=uid();S.data.expenses.push({id,name:n});S.fresh=id;celebrate(el||inp,'Expense added',n);render();save()},
   async delE(d){const e=S.data.expenses.find(x=>x.id===d.id);const has=S.data.payments.some(p=>p.eid===d.id);
@@ -344,7 +739,7 @@ const monthPays=k=>S.data.payments.filter(p=>p.date.startsWith(k));
 function head(){
   return `<header><div class="brand"><small>Household ledger</small><h1>House Expenses</h1></div>
   <nav>${[['tracker','Tracker'],['monthly','Monthly report'],['yearly','Yearly report']].map(([v,t])=>`<button data-a="view" data-v="${v}" class="${S.view===v?'on':''}">${t}</button>`).join('')}</nav>
-  <div class="row"><span id="stat" class="mut"></span><span class="mut">${esc(S.user)}</span><button class="ghost" data-a="logout">Log out</button></div></header>`;
+  <div class="row"><span id="stat" class="mut"></span><span class="mut">${esc(S.user)}</span><button class="ghost setbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>${CUR.code}</span></button><button class="ghost" data-a="logout">Log out</button></div></header>`;
 }
 function monthNav(){
   return `<div class="row sp"><button class="ghost" data-a="prev" aria-label="Previous month">‹</button><h2>${MN[S.m]} ${S.y}</h2><button class="ghost" data-a="next" aria-label="Next month">›</button></div>`;
@@ -410,5 +805,6 @@ function render(){draw();afterRender()}
   fixDay();
   if(S.token){try{S.data=await api('data')}catch{S.token=null}}
   render();
+  if(CS.auto)autoDetect(false);
 })();
 </script></body></html>
