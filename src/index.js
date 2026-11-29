@@ -17,6 +17,7 @@ async function newSession(KV, user) {
 function clean(d) {
   const str = (s, n) => String(s ?? '').slice(0, n);
   return {
+    cur: /^[A-Z]{3}$/.test(String(d.cur)) ? String(d.cur) : undefined,
     expenses: (Array.isArray(d.expenses) ? d.expenses : []).slice(0, 500).map(e => ({ id: str(e.id, 40), name: str(e.name, 80) })),
     payments: (Array.isArray(d.payments) ? d.payments : []).slice(0, 50000)
       .filter(p => /^\d{4}-\d{2}-\d{2}$/.test(p.date) && isFinite(p.amt))
@@ -69,6 +70,14 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/geo') return new Response(JSON.stringify({ country: (request.cf && request.cf.country) || null }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+    if (pathname === '/api/rates') {
+      try {
+        const r = await fetch('https://open.er-api.com/v6/latest/USD', { cf: { cacheTtl: 3600, cacheEverything: true } });
+        const j = await r.json();
+        if (j.result === 'success' && j.rates) return json({ rates: j.rates, updated: (j.time_last_update_unix || 0) * 1000 });
+      } catch { }
+      return json({ error: 'Rates unavailable' }, 502);
+    }
     if (pathname.startsWith('/api/')) return api(request, env);
     return env.ASSETS.fetch(request);
   },

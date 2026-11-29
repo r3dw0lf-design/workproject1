@@ -270,6 +270,37 @@ li:hover{padding-left:6px}
 .cdbig small{color:var(--mut)}
 .cmd .row{justify-content:center;animation:rise .6s .5s var(--ease) backwards}
 @media(max-width:600px){.sov{align-items:flex-end}.sp{height:92%;border-radius:24px 24px 0 0;animation-name:sheet}.sov.closing .sp{animation-name:sheetout}}
+/* ===== CURRENCY CHANGE DIALOG ===== */
+@keyframes wiggle{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}}
+@keyframes warnpulse{0%{box-shadow:0 0 0 0 #e8a33d66}100%{box-shadow:0 0 0 22px #e8a33d00}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+.cwm{max-width:430px;text-align:center;justify-items:center;max-height:94vh;overflow:auto}
+.warnico{width:58px;height:58px;border-radius:50%;background:#fff3dc;display:grid;place-items:center;animation:pop .7s var(--spring) backwards,warnpulse 2s ease-out .6s infinite}
+.warnico svg{width:30px;height:30px;fill:#fbd17a;stroke:#b8741a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 90%;animation:wiggle 1.6s .8s ease-in-out 2}
+.cwm h3{flex:none;font-size:27px;animation:rise .55s .1s var(--ease) backwards}
+.swap{display:flex;align-items:center;gap:14px;animation:rise .6s .2s var(--ease) backwards}
+.swap .cb{animation:pop .7s .3s var(--spring) backwards}
+.swap .cb:last-child{animation-delay:.5s}
+.swap .arrow{width:46px;height:24px;fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+.cwarn{margin:0;color:var(--mut);font-size:15px;animation:rise .55s .3s var(--ease) backwards}
+.cwarn b{color:var(--tx);font-weight:500}
+.cmp{width:100%;background:var(--ac2);border-radius:14px;padding:12px 16px;display:grid;gap:8px;text-align:left;animation:rise .55s .38s var(--ease) backwards}
+.cmp .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline;animation:slide .5s var(--ease) backwards}
+.cmp .r span{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.cmp .r b{font:600 19px var(--serif);display:flex;gap:8px;align-items:center}
+.cmp .r b i{font-style:normal;color:var(--ac)}
+.cmp small{color:var(--mut);font-size:12px}
+.sk{height:44px;border-radius:8px;background:linear-gradient(90deg,transparent,#ffffff66,transparent) 0 0/200% 100%,var(--ln);animation:shimmer 1.2s linear infinite}
+.copts{width:100%;display:grid;gap:10px;margin-top:2px}
+.copt{display:grid;gap:4px;animation:rise .5s var(--ease) backwards}
+.copt:nth-child(1){animation-delay:.45s}.copt:nth-child(2){animation-delay:.52s}.copt:nth-child(3){animation-delay:.58s}
+.copt .pri,.copt .ghost{width:100%;padding:13px}
+.copt small{color:var(--mut);font-size:12.5px;line-height:1.35}
+.copt .pri:disabled{opacity:.45;cursor:wait}
+.lnk{background:none;border:0;color:var(--mut);cursor:pointer;padding:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.lnk:hover{color:var(--tx)}
+.cfine{color:var(--mut);font-size:11.5px;animation:fade .6s .7s ease backwards}
 </style></head>
 <body><div class="waves" aria-hidden="true"><div class="bubbles" id="bubbles"></div><i></i><i></i></div><div class="wrap" id="app"></div>
 <script>
@@ -592,27 +623,110 @@ async function autoDetect(manual){
   CS.detecting=false;
   if(!d){syncSettings();if(manual)toast('Couldn’t detect your location','trash','Pick a currency from the list');return}
   const moved=CS.country!==d.cc;CS.country=d.cc;store.set('et_geo',d.cc);
-  const code=C2C[d.cc],changed=code!==CUR.code,first=!store.get('et_cur');
-  if(CS.auto){
-    applyCur(code);
-    if(changed){ENTER=true;render()}
-    if(first||(changed&&!manual))S.cpop={cc:d.cc,code};
-    else if(manual)toast(changed?'Currency updated':'Location confirmed',rName(d.cc)+' · '+code);
-  }else if(manual)toast('You’re in '+rName(d.cc),'check','Turn on auto-detect to use '+code);
+  const code=C2C[d.cc];
+  if(code===CUR.code){if(manual)toast('Location confirmed',rName(d.cc)+' · '+code)}
+  else if(CS.auto){if(manual||store.get('et_geo_skip')!==d.cc)S.cpop={cc:d.cc,code}}
+  else if(manual)toast('You’re in '+rName(d.cc),'check','Turn on auto-detect to be offered '+code);
   syncSettings();
   if(moved&&SP)renderList(SP.querySelector('.csearch input').value);
-  if(S.cpop&&S.data)setTimeout(showDetected,400);
+  if(S.cpop&&S.data)setTimeout(showDetected,manual?250:400);
 }
-function pickCur(code,el){
-  CS.auto=false;store.set('et_auto','0');applyCur(code);
-  ENTER=true;render();
-  celebrate(el,'Currency set to '+code,cName(code));
+async function pickCur(code,el){
+  const ok=await requestCurrency(code,el);
+  if(ok){CS.auto=false;store.set('et_auto','0')}
   syncSettings();
 }
 function setAuto(on){
   CS.auto=on;store.set('et_auto',on?'1':'0');syncSettings();
   if(on)autoDetect(true);
 }
+// ===== exchange rates & currency change =====
+let RATES=null;
+async function getRates(force){
+  let c=null;try{c=JSON.parse(store.get('et_rates')||'null')}catch{}
+  if(!force&&c&&Date.now()-c.t<6*3600e3){RATES=c;return c}
+  for(const u of ['/api/rates','https://open.er-api.com/v6/latest/USD']){
+    try{
+      const ac=new AbortController(),t=setTimeout(()=>ac.abort(),6000);
+      const r=await fetch(u,{signal:ac.signal});clearTimeout(t);const j=await r.json();
+      if(j&&j.rates&&j.rates.USD){
+        const o={t:Date.now(),rates:j.rates,updated:j.updated||(j.time_last_update_unix?j.time_last_update_unix*1000:Date.now())};
+        store.set('et_rates',JSON.stringify(o));RATES=o;return o;
+      }
+    }catch{}
+  }
+  if(c){c.stale=true;RATES=c;return c}
+  return null;
+}
+function digitsOf(code){try{return new Intl.NumberFormat('en',{style:'currency',currency:code}).resolvedOptions().maximumFractionDigits}catch{return 2}}
+function fmtC(code,n){
+  const s=cSym(code),f=new Intl.NumberFormat(code==='INR'?'en-IN':'en-US',{maximumFractionDigits:Math.min(digitsOf(code),2)});
+  return s+(/^[A-Za-z\uE000-\uF8FF]/.test(s)?'\u00a0':'')+f.format(n);
+}
+function ago(ms){const m=Math.round((Date.now()-ms)/60000);return m<2?'just now':m<90?m+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'}
+function confirmCurrency(to){
+  return new Promise(res=>{
+    const from=CUR.code,P=S.data.payments,sample=P.length?P[P.length-1].amt:500;
+    const o=document.createElement('div');o.className='ov cchg';
+    o.innerHTML=`<div class="md cwm" role="alertdialog" aria-label="Change currency">
+      <div class="warnico"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18.5v.01"/></svg></div>
+      <h3>Change currency to ${to}?</h3>
+      <div class="swap">${badge(from,'big')}<svg class="arrow" viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg>${badge(to,'big')}</div>
+      <p class="cwarn">This affects <b>all ${P.length} payment${P.length>1?'s':''}</b> in your account, on every device. Choose what happens to your amounts:</p>
+      <div class="cmp"><div class="sk"></div></div>
+      <div class="copts">
+        <div class="copt"><button class="pri" data-m="convert" disabled>Convert amounts to ${to}</button><small id="cvh">Fetching today’s exchange rate…</small></div>
+        <div class="copt"><button class="ghost" data-m="label">Only change the currency</button><small>Numbers stay exactly the same, nothing is recalculated: ${esc(fmtC(from,sample))} will simply show as ${esc(fmtC(to,sample))}.</small></div>
+        <div class="copt"><button class="lnk" data-m="">Cancel</button></div>
+      </div>
+      <small class="cfine"></small></div>`;
+    document.body.appendChild(o);
+    const kd=e=>{if(e.key==='Escape')done(null)};
+    const done=m=>{document.removeEventListener('keydown',kd);o.classList.add('closing');setTimeout(()=>o.remove(),260);res(m||null)};
+    document.addEventListener('keydown',kd);
+    o.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)done(b.dataset.m);else if(e.target===o)done(null)});
+    getRates().then(R=>{
+      const cmp=o.querySelector('.cmp'),cv=o.querySelector('[data-m=convert]'),h=o.querySelector('#cvh');
+      if(!R||!R.rates[from]||!R.rates[to]){
+        cmp.innerHTML=`<p class="err" style="text-align:center">Couldn’t get an exchange rate for ${from} → ${to} right now.</p>`;
+        cv.hidden=true;h.textContent='Conversion isn’t available. You can still change only the currency.';return;
+      }
+      const rate=R.rates[to]/R.rates[from],q=10**Math.min(digitsOf(to),2),cn=v=>Math.round(v*rate*q)/q,total=sum(P);
+      const rt=Number(rate.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
+      cmp.innerHTML=`<div class="r"><span>Example</span><b>${esc(fmtC(from,sample))} <i>→</i> ${esc(fmtC(to,sample*rate>0?cn(sample):0))}</b></div>
+        <div class="r" style="animation-delay:.08s"><span>All payments</span><b>${esc(fmtC(from,total))} <i>→</i> ${esc(fmtC(to,cn(total)))}</b></div>
+        <small>1 ${from} = ${rt} ${to}</small>`;
+      cv.disabled=false;h.textContent='Every amount is recalculated at today’s rate. Rounding means converting back later may differ slightly.';
+      o.querySelector('.cfine').textContent='Exchange rates updated '+ago(R.updated||R.t)+(R.stale?' (offline copy)':'')+' · ExchangeRate-API';
+    });
+  });
+}
+async function changeCurrency(to,mode){
+  if(mode==='convert'){
+    const R=RATES||await getRates(),f=R.rates[CUR.code],t=R.rates[to],q=10**Math.min(digitsOf(to),2);
+    S.data.payments.forEach(p=>{p.amt=Math.round(p.amt*t/f*q)/q});
+  }
+  S.data.cur=to;applyCur(to);ENTER=true;render();syncSettings();save();
+}
+async function requestCurrency(to,srcEl){
+  if(to===CUR.code||!S.data)return false;
+  let mode='label';
+  if(S.data.payments.length){
+    const c=await confirmCurrency(to);if(!c)return false;mode=c;
+    if(mode==='convert'&&!(await guard(S.data.payments.map(p=>p.date))))return false;
+  }
+  await changeCurrency(to,mode);
+  celebrate(srcEl,'Currency set to '+to,mode==='convert'?'Amounts converted at today’s rate':'Only the currency changed');
+  return true;
+}
+function adoptCur(){
+  if(!S.data)return;
+  if(S.data.cur&&CD[S.data.cur]){applyCur(S.data.cur);return}
+  const c=CD[store.get('et_cur')]?store.get('et_cur'):'INR';
+  applyCur(c);
+  if(S.data.payments.length||S.data.expenses.length){S.data.cur=c;save()}
+}
+
 let SP=null;
 const PIN='<path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>';
 function renderList(q=''){
@@ -652,7 +766,7 @@ function openSettings(){
     <div class="sp-head">${fl}<small>Preferences</small><h2>Settings</h2><button class="ic sp-x" aria-label="Close">✕</button></div>
     <div class="sp-body">
       <div class="chero"><div id="spB"></div><div><div class="cname" id="spN"></div><div class="ccode" id="spC"></div></div><div class="cprev" id="spP"></div></div>
-      <div class="auto"><div><b>Auto-detect from my location</b><small>Uses your connection’s country — no GPS and no permission pop-ups.</small></div><button class="sw" role="switch" aria-label="Auto-detect currency"><i></i></button></div>
+      <div class="auto"><div><b>Auto-detect from my location</b><small>We’ll suggest your local currency when you travel, and you always confirm first. No GPS or permission pop-ups.</small></div><button class="sw" role="switch" aria-label="Auto-detect currency"><i></i></button></div>
       <div class="geo"><span class="radar"><i></i><i></i><i></i><svg viewBox="0 0 24 24">${PIN}</svg></span><span class="t" id="spG"></span><button class="ghost" id="spD">Detect again</button></div>
       <div class="csearch"><label><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" placeholder="Search currency, country or symbol…" autocomplete="off" aria-label="Search currencies"></label></div>
       <div class="clist"></div>
@@ -674,23 +788,29 @@ function closeSettings(){
 }
 function closeDet(){const o=document.querySelector('.ov.cdet');if(!o)return;o.classList.add('closing');setTimeout(()=>o.remove(),260)}
 function showDetected(){
-  if(!S.cpop||!S.data||SP||document.querySelector('.ov.cdet'))return;
+  if(!S.cpop||!S.data||SP||document.querySelector('.ov.cdet,.ov.cchg'))return;
   const{cc,code}=S.cpop;S.cpop=null;
+  if(code===CUR.code)return;
+  const n=S.data.payments.length,from=CUR.code,has=n>0;
+  if(!has)changeCurrency(code,'label');
   const o=document.createElement('div');o.className='ov cdet';
   o.innerHTML=`<div class="md cmd" role="dialog" aria-label="Location detected">
     <div class="pinbig"><i></i><i></i><i></i><svg viewBox="0 0 24 24">${PIN}</svg></div>
-    <h3>Location detected</h3>
-    <p class="mut">Looks like you’re in <b>${esc(rName(cc))}</b>. We’ve set your currency automatically.</p>
+    <h3>${has?'Switch currency?':'Location detected'}</h3>
+    <p class="mut">${has?`You’re in <b>${esc(rName(cc))}</b>, but your ${n} payment${n>1?'s are':' is'} in <b>${from}</b>. Switch to ${code}? You’ll choose whether to convert the amounts.`:`Looks like you’re in <b>${esc(rName(cc))}</b>. We’ve set your currency automatically.`}</p>
     <div class="cdbig">${badge(code,'big')}<div><b>${code}</b><small>${esc(cName(code))}</small></div></div>
-    <div class="row"><button class="pri" data-ok>Sounds good</button><button class="ghost" data-chg>Change currency</button></div></div>`;
+    <div class="row">${has?`<button class="pri" data-sw>Switch to ${code}…</button><button class="ghost" data-keep>Keep ${from}</button>`:`<button class="pri" data-ok>Sounds good</button><button class="ghost" data-chg>Change currency</button>`}</div></div>`;
   document.body.appendChild(o);
   o.addEventListener('click',e=>{
-    if(e.target.closest('[data-ok]')){celebrate(e.target.closest('[data-ok]'),'All set',code+' · '+cName(code));closeDet()}
-    else if(e.target.closest('[data-chg]')){closeDet();setTimeout(openSettings,200)}
+    const b=e.target.closest('button');
+    if(b&&b.matches('[data-ok]')){celebrate(b,'All set',code+' · '+cName(code));closeDet()}
+    else if(b&&b.matches('[data-chg]')){closeDet();setTimeout(openSettings,200)}
+    else if(b&&b.matches('[data-sw]')){closeDet();setTimeout(()=>requestCurrency(code,b),250)}
+    else if(b&&b.matches('[data-keep]')){store.set('et_geo_skip',cc);closeDet()}
     else if(e.target===o)closeDet();
   });
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSettings();closeDet()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.ov.cchg'))return;closeSettings();closeDet()}});
 
 const act={
   settings(){openSettings()},
@@ -731,7 +851,7 @@ app.addEventListener('submit',async e=>{
   const f=Object.fromEntries(new FormData(e.target));S.authErr='';
   try{S.token=null;const r=await api(S.mode,'POST',{username:f.u,password:f.p});
     S.token=r.token;S.user=r.user;store.set('et_token',r.token);store.set('et_user',r.user);
-    S.data=await api('data');fixDay();ENTER=true;toast('Welcome, '+S.user);render()}
+    S.data=await api('data');adoptCur();fixDay();ENTER=true;toast('Welcome, '+S.user);render()}
   catch(err){S.authErr=err.message;render()}
 });
 
@@ -805,7 +925,7 @@ function draw(){
 function render(){draw();afterRender()}
 (async()=>{
   fixDay();
-  if(S.token){try{S.data=await api('data')}catch{S.token=null}}
+  if(S.token){try{S.data=await api('data');adoptCur()}catch{S.token=null}}
   render();
   if(CS.auto)autoDetect(false);
 })();
