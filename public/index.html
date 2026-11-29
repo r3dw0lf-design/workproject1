@@ -301,6 +301,97 @@ li:hover{padding-left:6px}
 .lnk{background:none;border:0;color:var(--mut);cursor:pointer;padding:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 .lnk:hover{color:var(--tx)}
 .cfine{color:var(--mut);font-size:11.5px;animation:fade .6s .7s ease backwards}
+/* ===== EXTRA MOTION ===== */
+@keyframes shine{0%,60%{background-position:200% 0}100%{background-position:-100% 0}}
+@keyframes ping{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@keyframes dot{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes barsheen{0%{transform:translateY(120%)}60%,100%{transform:translateY(-120%)}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes fromR{from{opacity:0;transform:translateX(70px) scale(.97)}}
+@keyframes fromL{from{opacity:0;transform:translateX(-70px) scale(.97)}}
+@keyframes logodraw{to{stroke-dashoffset:0}}
+@keyframes wavebob{50%{transform:translateY(-2px)}}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes coinfloat{0%{transform:translateX(0) rotate(0);opacity:0}10%,90%{opacity:.22}100%{transform:translateX(calc(100vw + 140px)) rotate(var(--r));opacity:0}}
+@keyframes cvflow{0%{left:-14px;transform:scale(.5);opacity:0}30%,70%{opacity:1;transform:scale(1)}100%{left:110px;transform:scale(.5);opacity:0}}
+@keyframes cvout{to{transform:scale(.8);opacity:.45}}
+@keyframes cvin{from{transform:scale(.8);opacity:.45}to{transform:scale(1.12);opacity:1}}
+@keyframes cvbar{from{transform:scaleX(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+
+/* hero life */
+.bubbles{transform:translate(calc(var(--px,0)*-14px),calc(var(--py,0)*-8px));transition:transform .5s ease-out}
+.coin{position:absolute;left:-60px;top:var(--y);font:600 var(--s)/1 var(--serif);color:#fff;opacity:0;animation:coinfloat var(--d) linear var(--l) infinite}
+header h1{background:linear-gradient(100deg,#fff 42%,#bff3f0 50%,#fff 58%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite}
+.brandw{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.logo path{stroke-dasharray:60;stroke-dashoffset:60;animation:logodraw 1.3s var(--ease) forwards}
+.logo .lw1{animation:logodraw 1.3s .25s var(--ease) forwards,wavebob 3s 1.6s ease-in-out infinite}
+.logo .lw2{animation:logodraw 1.3s .45s var(--ease) forwards,wavebob 3s 2s ease-in-out infinite;opacity:.7}
+nav button:hover{text-shadow:0 0 14px #fff8}
+#sprog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:45;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#38b2b9,#fff,#38b2b9);pointer-events:none;transition:transform .15s}
+
+/* cards: spotlight + tilt */
+.card{position:relative}
+.card:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),#38b2b926,transparent 62%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.auth:hover{transform:none}
+.enter[data-dir="next"] .card{animation-name:fromR}
+.enter[data-dir="prev"] .card{animation-name:fromL}
+.enter[data-dir="next"] .stat,.enter[data-dir="next"] tbody tr{animation-name:fromR}
+.enter[data-dir="prev"] .stat,.enter[data-dir="prev"] tbody tr{animation-name:fromL}
+
+/* buttons */
+.pri::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-130%);pointer-events:none}
+.pri:hover::before{transform:translateX(130%);transition:transform .8s var(--ease)}
+.cb{transition:transform .4s var(--spring)}
+.cb:hover{transform:rotate(-10deg) scale(1.12)}
+#stat.ok{animation:pop .5s var(--spring)}
+
+/* calendar / stats / bars */
+.cal button{position:relative}
+.cal button.has small{animation:dot 2.4s ease-in-out infinite;display:block}
+.cal button.today::after,.cal button.sel::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ac);pointer-events:none;animation:ping 2s ease-out infinite}
+.cal button.today:not(.sel)::after{animation-duration:3s;opacity:.6}
+.stat{position:relative;overflow:hidden;transition:transform .4s var(--spring),box-shadow .4s}
+.stat::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--ac),#8be0e5,var(--ac)) 0 0/200% 100%;animation:flow 3s linear infinite}
+.stat:hover{transform:translateY(-5px) scale(1.03);box-shadow:var(--sh)}
+.bars i{position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,#ffffff66,transparent);animation:barsheen 3.4s ease-in-out infinite}
+.bars div:nth-child(odd) i::after{animation-delay:.6s}
+
+/* toast countdown */
+.toast{position:relative;overflow:hidden}
+.toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff88;transform-origin:left;animation:drain 2.4s linear forwards}
+
+/* conversion overlay */
+.cvt{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#06222eb8;backdrop-filter:blur(8px);animation:fade .3s ease backwards}
+.cvt.closing{animation:fadeout .4s ease forwards;pointer-events:none}
+.cvbox{background:var(--card);border-radius:22px;padding:32px 34px;text-align:center;display:grid;gap:12px;justify-items:center;width:min(380px,90vw);box-shadow:0 30px 80px -20px #000a;animation:modal .6s var(--spring) backwards}
+.cvbox h3{flex:none;font-size:26px}
+.cvbox p{margin:0}
+.cvrow{display:flex;align-items:center;gap:6px;min-height:70px}
+.cvrow .cb:first-child{animation:cvout 1.4s ease-in-out forwards}
+.cvrow .cb:last-child{animation:cvin 1.4s ease-in-out forwards}
+.cvflow{position:relative;width:110px;height:30px;overflow:hidden}
+.cvflow i{position:absolute;top:50%;left:-14px;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--ac));box-shadow:0 0 10px var(--ac);animation:cvflow 1s linear infinite;animation-delay:calc(var(--k)*.2s)}
+.cvbar{width:100%;height:5px;background:var(--ln);border-radius:5px;overflow:hidden}
+.cvbar b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#38b2b9);transform-origin:left;animation:cvbar 1.3s var(--ease) backwards}
+.cvck{display:none;width:34px;height:34px;padding:6px;border-radius:50%;background:var(--ok);fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cvck path{stroke-dasharray:24;stroke-dashoffset:24;animation:logodraw .5s .1s var(--ease) forwards}
+.cvt.done .cvck{display:block;animation:pop .6s var(--spring)}
+.cvt.done .cvflow{display:none}
+
+/* intro curtain */
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse 60% 100% at 85% 0%,#2bb6c2aa,transparent 60%),linear-gradient(165deg,#0a3a4c,#0b6e7e 60%,#38b2b9);color:#fff;text-align:center;cursor:pointer;transition:transform .9s cubic-bezier(.77,0,.18,1),border-radius .9s}
+.intro.lift{transform:translateY(-100%);border-radius:0 0 50% 50%/0 0 90px 90px}
+.ib{display:grid;justify-items:center;gap:14px}
+.ib .logo{width:84px;height:84px;stroke-width:1.8}
+.ib h1{font:500 clamp(34px,8vw,64px)/1 var(--serif);background:none;color:#fff;-webkit-text-fill-color:#fff;animation:none;margin:0}
+.ib h1 span{display:inline-block;opacity:0;transform:translateY(34px) rotate(7deg);animation:letter .7s var(--spring) forwards;animation-delay:calc(var(--i)*55ms + 500ms)}
+.ib p{margin:0;letter-spacing:.34em;text-transform:uppercase;font-size:12px;opacity:0;animation:fadeUp .8s 1.3s var(--ease) forwards}
 </style></head>
 <body><div class="waves" aria-hidden="true"><div class="bubbles" id="bubbles"></div><i></i><i></i></div><div class="wrap" id="app"></div>
 <script>
@@ -373,7 +464,7 @@ function runNums(enter){
 }
 function afterRender(){
   const st=(sel,cap)=>app.querySelectorAll(sel).forEach((el,i)=>el.style.setProperty('--i',Math.min(i,cap)));
-  app.classList.toggle('enter',ENTER);
+  app.classList.toggle('enter',ENTER);app.dataset.dir=DIR;DIR='';
   st('.card',8);st('.cal button',31);st('.stat',4);st('.bars i',12);st('tbody tr',14);st('li',16);st('.chips .chip',10);
   runNums(ENTER);S.fresh=null;ENTER=false;if(S.cpop&&S.data)setTimeout(showDetected,900);
 }
@@ -672,11 +763,10 @@ function confirmCurrency(to){
       <div class="warnico"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18.5v.01"/></svg></div>
       <h3>Change currency to ${to}?</h3>
       <div class="swap">${badge(from,'big')}<svg class="arrow" viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg>${badge(to,'big')}</div>
-      <p class="cwarn">This affects <b>all ${P.length} payment${P.length>1?'s':''}</b> in your account, on every device. Choose what happens to your amounts:</p>
+      <p class="cwarn">This will convert <b>all ${P.length} payment${P.length>1?'s':''}</b> in your account to ${to}, on every device, using today’s exchange rate.</p>
       <div class="cmp"><div class="sk"></div></div>
       <div class="copts">
         <div class="copt"><button class="pri" data-m="convert" disabled>Convert amounts to ${to}</button><small id="cvh">Fetching today’s exchange rate…</small></div>
-        <div class="copt"><button class="ghost" data-m="label">Only change the currency</button><small>Numbers stay exactly the same, nothing is recalculated: ${esc(fmtC(from,sample))} will simply show as ${esc(fmtC(to,sample))}.</small></div>
         <div class="copt"><button class="lnk" data-m="">Cancel</button></div>
       </div>
       <small class="cfine"></small></div>`;
@@ -684,21 +774,29 @@ function confirmCurrency(to){
     const kd=e=>{if(e.key==='Escape')done(null)};
     const done=m=>{document.removeEventListener('keydown',kd);o.classList.add('closing');setTimeout(()=>o.remove(),260);res(m||null)};
     document.addEventListener('keydown',kd);
-    o.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)done(b.dataset.m);else if(e.target===o)done(null)});
-    getRates().then(R=>{
-      const cmp=o.querySelector('.cmp'),cv=o.querySelector('[data-m=convert]'),h=o.querySelector('#cvh');
-      if(!R||!R.rates[from]||!R.rates[to]){
-        cmp.innerHTML=`<p class="err" style="text-align:center">Couldn’t get an exchange rate for ${from} → ${to} right now.</p>`;
-        cv.hidden=true;h.textContent='Conversion isn’t available. You can still change only the currency.';return;
-      }
-      const rate=R.rates[to]/R.rates[from],q=10**Math.min(digitsOf(to),2),cn=v=>Math.round(v*rate*q)/q,total=sum(P);
-      const rt=Number(rate.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
-      cmp.innerHTML=`<div class="r"><span>Example</span><b>${esc(fmtC(from,sample))} <i>→</i> ${esc(fmtC(to,sample*rate>0?cn(sample):0))}</b></div>
-        <div class="r" style="animation-delay:.08s"><span>All payments</span><b>${esc(fmtC(from,total))} <i>→</i> ${esc(fmtC(to,cn(total)))}</b></div>
-        <small>1 ${from} = ${rt} ${to}</small>`;
-      cv.disabled=false;h.textContent='Every amount is recalculated at today’s rate. Rounding means converting back later may differ slightly.';
-      o.querySelector('.cfine').textContent='Exchange rates updated '+ago(R.updated||R.t)+(R.stale?' (offline copy)':'')+' · ExchangeRate-API';
+    const cmp=o.querySelector('.cmp'),cv=o.querySelector('.pri'),h=o.querySelector('#cvh'),fine=o.querySelector('.cfine');
+    const load=force=>{
+      cmp.innerHTML='<div class="sk"></div>';cv.disabled=true;cv.dataset.m='convert';cv.textContent=`Convert amounts to ${to}`;h.textContent='Fetching today’s exchange rate…';fine.textContent='';
+      getRates(force).then(R=>{
+        if(!R||!R.rates[from]||!R.rates[to]){
+          cmp.innerHTML=`<p class="err" style="text-align:center">Couldn’t get an exchange rate for ${from} → ${to} right now.</p>`;
+          cv.disabled=false;cv.dataset.m='retry';cv.textContent='Try again';h.textContent='The currency can’t be changed safely without an exchange rate.';return;
+        }
+        const rate=R.rates[to]/R.rates[from],q=10**Math.min(digitsOf(to),2),cn=v=>Math.round(v*rate*q)/q,total=sum(P);
+        const rt=Number(rate.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
+        cmp.innerHTML=`<div class="r"><span>Example</span><b>${esc(fmtC(from,sample))} <i>→</i> ${esc(fmtC(to,cn(sample)))}</b></div>
+          <div class="r" style="animation-delay:.08s"><span>All payments</span><b>${esc(fmtC(from,total))} <i>→</i> ${esc(fmtC(to,cn(total)))}</b></div>
+          <small>1 ${from} = ${rt} ${to}</small>`;
+        cv.disabled=false;h.textContent='Rounding means converting back later may differ slightly.';
+        fine.textContent='Exchange rates updated '+ago(R.updated||R.t)+(R.stale?' (offline copy)':'')+' · ExchangeRate-API';
+      });
+    };
+    o.addEventListener('click',e=>{
+      const b=e.target.closest('[data-m]');
+      if(b&&!b.disabled){if(b.dataset.m==='retry')load(true);else done(b.dataset.m)}
+      else if(e.target===o)done(null);
     });
+    load();
   });
 }
 async function changeCurrency(to,mode){
@@ -710,13 +808,16 @@ async function changeCurrency(to,mode){
 }
 async function requestCurrency(to,srcEl){
   if(to===CUR.code||!S.data)return false;
-  let mode='label';
-  if(S.data.payments.length){
-    const c=await confirmCurrency(to);if(!c)return false;mode=c;
-    if(mode==='convert'&&!(await guard(S.data.payments.map(p=>p.date))))return false;
+  if(!S.data.payments.length){
+    await changeCurrency(to,'label');celebrate(srcEl,'Currency set to '+to,cName(to));return true;
   }
-  await changeCurrency(to,mode);
-  celebrate(srcEl,'Currency set to '+to,mode==='convert'?'Amounts converted at today’s rate':'Only the currency changed');
+  const c=await confirmCurrency(to);if(!c)return false;
+  if(!(await guard(S.data.payments.map(p=>p.date))))return false;
+  const R=RATES,fx=convertFx(CUR.code,to,R.rates[to]/R.rates[CUR.code]);
+  await fx.ready;
+  await changeCurrency(to,'convert');
+  celebrate(fx.box,'Currency set to '+to,'Amounts converted at today’s rate');
+  fx.finish();
   return true;
 }
 function adoptCur(){
@@ -797,7 +898,7 @@ function showDetected(){
   o.innerHTML=`<div class="md cmd" role="dialog" aria-label="Location detected">
     <div class="pinbig"><i></i><i></i><i></i><svg viewBox="0 0 24 24">${PIN}</svg></div>
     <h3>${has?'Switch currency?':'Location detected'}</h3>
-    <p class="mut">${has?`You’re in <b>${esc(rName(cc))}</b>, but your ${n} payment${n>1?'s are':' is'} in <b>${from}</b>. Switch to ${code}? You’ll choose whether to convert the amounts.`:`Looks like you’re in <b>${esc(rName(cc))}</b>. We’ve set your currency automatically.`}</p>
+    <p class="mut">${has?`You’re in <b>${esc(rName(cc))}</b>, but your ${n} payment${n>1?'s are':' is'} in <b>${from}</b>. Switch to ${code}? Your amounts will be converted at today’s exchange rate.`:`Looks like you’re in <b>${esc(rName(cc))}</b>. We’ve set your currency automatically.`}</p>
     <div class="cdbig">${badge(code,'big')}<div><b>${code}</b><small>${esc(cName(code))}</small></div></div>
     <div class="row">${has?`<button class="pri" data-sw>Switch to ${code}…</button><button class="ghost" data-keep>Keep ${from}</button>`:`<button class="pri" data-ok>Sounds good</button><button class="ghost" data-chg>Change currency</button>`}</div></div>`;
   document.body.appendChild(o);
@@ -811,6 +912,52 @@ function showDetected(){
   });
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.querySelector('.ov.cchg'))return;closeSettings();closeDet()}});
+
+// ===== extra motion: pointer effects, progress bar, coins, intro =====
+const LOGO='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20 20 8l12 12"/><path class="lw1" d="M4 26q4-6 8 0t8 0 8 0 8 0"/><path class="lw2" d="M4 33q4-6 8 0t8 0 8 0 8 0"/></svg>';
+let DIR='';
+(function(){
+  const fine=matchMedia('(pointer:fine)').matches;
+  const sp=document.createElement('div');sp.id='sprog';document.body.appendChild(sp);
+  const upd=()=>{const h=document.documentElement,m=h.scrollHeight-innerHeight;sp.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'};
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+  if(RM)return;
+  document.addEventListener('pointermove',e=>{
+    const rs=document.documentElement.style;
+    rs.setProperty('--px',((e.clientX/innerWidth-.5)*2).toFixed(3));rs.setProperty('--py',((e.clientY/innerHeight-.5)*2).toFixed(3));
+    const c=e.target.closest&&e.target.closest('.card');
+    if(c){const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+      if(fine&&r.height<420){c.style.setProperty('--ry',((x/r.width-.5)*5).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y/r.height)*5).toFixed(2)+'deg')}}
+  },{passive:true});
+  document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card');
+    if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+  const h=document.getElementById('bubbles');
+  if(h)['₹','$','€','£','¥','\uE783','฿','₩','₺','₫'].forEach(s=>{
+    const c=document.createElement('span');c.className='coin';c.textContent=s;
+    c.style.cssText=`--y:${10+Math.random()*60}%;--s:${18+Math.random()*22}px;--d:${24+Math.random()*20}s;--l:-${Math.random()*30}s;--r:${(Math.random()-.5)*540}deg`;h.appendChild(c)});
+  let seen=false;try{seen=sessionStorage.getItem('et_intro')}catch{}
+  if(!seen){
+    try{sessionStorage.setItem('et_intro','1')}catch{}
+    const o=document.createElement('div');o.className='intro';
+    o.innerHTML=`<div class="ib">${LOGO}<h1>${'House Expenses'.split('').map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('')}</h1><p>Household ledger</p></div>`;
+    document.body.appendChild(o);
+    let gone=false;const go=()=>{if(gone)return;gone=true;o.classList.add('lift');setTimeout(()=>o.remove(),950)};
+    setTimeout(go,2100);o.addEventListener('click',go);
+  }
+})();
+function convertFx(from,to,rate){
+  const rt=Number(rate.toPrecision(4)).toLocaleString('en-US',{maximumSignificantDigits:4});
+  const o=document.createElement('div');o.className='cvt';
+  o.innerHTML=`<div class="cvbox"><div class="cvrow">${badge(from,'big')}<div class="cvflow">${'<i></i>'.repeat(5).replace(/<i>/g,(m,i)=>m)}</div><svg class="cvck" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>${badge(to,'big')}</div><h3>Converting your amounts…</h3><p class="mut">1 ${from} = ${rt} ${to}</p><div class="cvbar"><b></b></div></div>`;
+  o.querySelectorAll('.cvflow i').forEach((e,i)=>e.style.setProperty('--k',i));
+  document.body.appendChild(o);
+  return{
+    box:o.querySelector('.cvbox'),
+    ready:new Promise(r=>setTimeout(r,RM?50:1100)),
+    finish(){o.classList.add('done');o.querySelector('h3').textContent='All converted';setTimeout(()=>{o.classList.add('closing');setTimeout(()=>o.remove(),420)},RM?100:800)}
+  };
+}
 
 const act={
   settings(){openSettings()},
@@ -831,9 +978,9 @@ const act={
   async delP(d){const p=S.data.payments.find(x=>x.id===d.id);if(!await guard([p.date]))return;
     if(!confirm('Delete this payment?'))return;await out(d.id);S.data.payments=S.data.payments.filter(x=>x.id!==d.id);toast('Payment removed','trash');render();save()},
   day(d){S.day=+d.d;render()},
-  prev(){S.m--;if(S.m<0){S.m=11;S.y--}fixDay();ENTER=true;render()},
-  next(){S.m++;if(S.m>11){S.m=0;S.y++}fixDay();ENTER=true;render()},
-  yprev(){S.y--;ENTER=true;render()},ynext(){S.y++;ENTER=true;render()},
+  prev(){S.m--;if(S.m<0){S.m=11;S.y--}fixDay();ENTER=true;DIR='prev';render()},
+  next(){S.m++;if(S.m>11){S.m=0;S.y++}fixDay();ENTER=true;DIR='next';render()},
+  yprev(){S.y--;ENTER=true;DIR='prev';render()},ynext(){S.y++;ENTER=true;DIR='next';render()},
   view(d){S.view=d.v;ENTER=true;render()},
   openM(d){S.m=+d.m;S.view='monthly';fixDay();ENTER=true;render()},
   print(){window.print()},
@@ -859,7 +1006,7 @@ const sum=a=>a.reduce((s,p)=>s+p.amt,0);
 const monthPays=k=>S.data.payments.filter(p=>p.date.startsWith(k));
 
 function head(){
-  return `<header><div class="brand"><small>Household ledger</small><h1>House Expenses</h1></div>
+  return `<header><div class="brandw">${LOGO}<div class="brand"><small>Household ledger</small><h1>House Expenses</h1></div></div>
   <nav>${[['tracker','Tracker'],['monthly','Monthly report'],['yearly','Yearly report']].map(([v,t])=>`<button data-a="view" data-v="${v}" class="${S.view===v?'on':''}">${t}</button>`).join('')}</nav>
   <div class="row"><span id="stat" class="mut"></span><span class="mut">${esc(S.user)}</span><button class="ghost setbtn" data-a="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>${CUR.code}</span></button><button class="ghost" data-a="logout">Log out</button></div></header>`;
 }
