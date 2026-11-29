@@ -5,7 +5,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f4ee;--card:#fff;--tx:#0d2c3b;--mut:#6a7c86;--ln:#e6e9e6;--ac:#0b6e7e;--ac2:#e4f1f1;--deep:#0a3a4c;--sand:#efe7d8;--ok:#1b8a68;--bad:#c4453c;--sh:0 1px 2px #0a3a4c0d,0 8px 24px -12px #0a3a4c26;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@font-face{font-family:"Rufiyaa";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMiz5PD8AAAEoAAAAYGNtYXAADOfWAAABkAAAADRnbHlmKN8LpgAAAcwAAADUaGVhZDEMfkYAAACsAAAANmhoZWEHCwNUAAAA5AAAACRobXR4BdwAAAAAAYgAAAAIbG9jYQBqAAAAAAHEAAAABm1heHAABQBOAAABCAAAACBuYW1lQGSdzQAAAqAAAABgcG9zdKeiTKwAAAMAAAAALgABAAAAAQAArPtibV8PPPUAAQPoAAAAAOcxnXAAAAAA5zGdcAAIAAkDjQJ9AAAAAwACAAAAAAAAAAEAAAOE/wYAAAPoAAAAYwOFAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAEwAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwLuAZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAPz8/PwAA54PngwOE/wYAAAOEAPoAAAAAAAAAAAAAAAAAAAAgAAAB9AAAA+gAAAAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAADng///AADng///GH4AAQAAAAAAAAAAAGoAAAACAAgACQONAn0AMQBLAAA3IiY1NDY3Njc2NjcmJjU0NjMyFhc2NjMyFhUUBgcOAgcWFjMyFRQGIyImJwYGBwYGAy8FPwUhHwUPBVkoKSAcSkBRhz4ZHSArJC8STYIuDiQtHhUiKCISKxpOPSsoWyxQmE8+ayYKCggHBAEBBAcICgoCVAoKCAcEAQEEBwgKCgkpIRwhCBMeJmE5EysYFjMbFUBFDxwRIxAKGCAcBQg6GhkRDkOPLiQoAVwBBAcICgoLCQkGBAICBAYJCQsKCggHBAEAAAAABAA2AAEAAAAAAAEABwAAAAEAAAAAAAIABwAHAAMAAQQJAAEADgAOAAMAAQQJAAIADgAcUnVmaXlhYVJlZ3VsYXIAUgB1AGYAaQB5AGEAYQBSAGUAZwB1AGwAYQByAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAQIHdW5pRTc4MwAA) format("truetype");font-display:block}
+:root{--bg:#f7f4ee;--card:#fff;--tx:#0d2c3b;--mut:#6a7c86;--ln:#e6e9e6;--ac:#0b6e7e;--ac2:#e4f1f1;--deep:#0a3a4c;--sand:#efe7d8;--ok:#1b8a68;--bad:#c4453c;--sh:0 1px 2px #0a3a4c0d,0 8px 24px -12px #0a3a4c26;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif,"Rufiyaa";--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif,"Rufiyaa"}
 @media(prefers-color-scheme:dark){:root{--bg:#071c26;--card:#0e2a37;--tx:#eaf3f3;--mut:#8fa8b2;--ln:#1b3d4c;--ac:#4fc3cf;--ac2:#133a48;--deep:#052431;--sand:#173544;--ok:#4fd1a1;--bad:#ff857c;--sh:0 8px 24px -12px #000a}}
 *{box-sizing:border-box}
 body{margin:0;font:400 16px/1.5 var(--sans);background:var(--bg);color:var(--tx);position:relative;min-height:100vh}
@@ -277,7 +278,8 @@ let CUR={code:'INR',sym:'₹',dig:2},CURF=new Intl.NumberFormat('en-IN',{maximum
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MS=MN.map(m=>m.slice(0,3));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>CUR.sym+(/^[A-Za-z]/.test(CUR.sym)?'\u00a0':'')+CURF.format(Number(n));
+const money=n=>CUR.sym+(/^[A-Za-z\uE000-\uF8FF]/.test(CUR.sym)?'\u00a0':'')+CURF.format(Number(n));
+const moneyT=n=>(CUR.code==='MVR'?'Rf':CUR.sym)+'\u00a0'+CURF.format(Number(n));
 const pad=n=>String(n).padStart(2,'0');
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const now=new Date(), curYM=now.getFullYear()+'-'+pad(now.getMonth()+1);
@@ -541,7 +543,7 @@ const CD={},C2C={};
 CURRENCY_DATA.split('\n').forEach(r=>{const [c,...cs]=r.trim().split(/\s+/);CD[c]={code:c,cs};cs.forEach(x=>{if(!C2C[x])C2C[x]=c})});
 const POP=['INR','USD','EUR','GBP','MVR','AED','SAR','LKR','NPR','PKR','BDT','SGD','MYR','AUD','CAD','JPY','CNY','CHF'].filter(c=>CD[c]);
 const FALLN={MVR:'Maldivian Rufiyaa',XCG:'Caribbean Guilder',ZWG:'Zimbabwe Gold',SLE:'Sierra Leonean Leone',STN:'São Tomé & Príncipe Dobra',MRU:'Mauritanian Ouguiya',VES:'Venezuelan Bolívar'};
-const SYMO={MVR:'Rf',XCG:'Cg',ZWG:'ZiG'};
+const SYMO={MVR:'\uE783',XCG:'Cg',ZWG:'ZiG'};
 let dnC=null,dnR=null;try{dnC=new Intl.DisplayNames(['en'],{type:'currency'});dnR=new Intl.DisplayNames(['en'],{type:'region'})}catch{}
 const symCache={};
 function cName(c){let n=null;try{n=dnC&&dnC.of(c)}catch{}return (!n||n===c)?(FALLN[c]||c):n}
@@ -751,7 +753,7 @@ function tracker(){
   const off=(new Date(S.y,S.m,1).getDay()+6)%7;
   const dayT={};mp.forEach(p=>{const d=+p.date.slice(8);dayT[d]=(dayT[d]||0)+p.amt});
   let cal=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(off);
-  for(let d=1;d<=n;d++)cal+=`<button data-a="day" data-d="${d}" class="${dayT[d]?'has ':''}${d===S.day?'sel ':''}${k===curYM&&d===now.getDate()?'today':''}" title="${dayT[d]?money(dayT[d]):''}">${d}${dayT[d]?`<small>${Math.round(dayT[d])}</small>`:''}</button>`;
+  for(let d=1;d<=n;d++)cal+=`<button data-a="day" data-d="${d}" class="${dayT[d]?'has ':''}${d===S.day?'sel ':''}${k===curYM&&d===now.getDate()?'today':''}" title="${dayT[d]?moneyT(dayT[d]):''}">${d}${dayT[d]?`<small>${Math.round(dayT[d])}</small>`:''}</button>`;
   const sug=['School fees','Bus fee','Rent','Electricity','Water','Internet','Groceries','Gas'].filter(s=>!S.data.expenses.some(e=>e.name.toLowerCase()===s.toLowerCase()));
   const cards=S.data.expenses.map(e=>{
     const ps=mp.filter(p=>p.eid===e.id).sort((a,b)=>a.date.localeCompare(b.date));
@@ -783,7 +785,7 @@ function yearly(){
   const rows=S.data.expenses.map(e=>{const ps=yp.filter(p=>p.eid===e.id);return `<tr><td>${esc(e.name)}</td>${MS.map((_,m)=>{const v=cell(ps,m);return `<td class="${v?'':'mut'}">${v?money(v):'–'}</td>`}).join('')}<td><b>${money(sum(ps))}</b></td></tr>`}).join('');
   return `<div class="card"><div class="row sp"><button class="ghost" data-a="yprev">‹</button><h2>${S.y}</h2><button class="ghost" data-a="ynext">›</button></div>
   <div class="stats"><div class="stat"><span class="mut">Total for the year</span><b data-n="${sum(yp)}" data-k="yt">${money(sum(yp))}</b></div><div class="stat"><span class="mut">Monthly average</span><b data-n="${sum(yp)/12}" data-k="ya">${money(sum(yp)/12)}</b></div></div>
-  <div class="bars">${mt.map((v,m)=>`<div><i style="height:${v/max*100}px" title="${money(v)}"></i>${MS[m]}</div>`).join('')}</div>
+  <div class="bars">${mt.map((v,m)=>`<div><i style="height:${v/max*100}px" title="${moneyT(v)}"></i>${MS[m]}</div>`).join('')}</div>
   <button class="ghost noprint" style="margin-top:12px" data-a="print">Print / save PDF</button></div>
   <div class="card scroll"><table><thead><tr><th>Expense</th>${MS.map((n,m)=>`<th><button class="chip" data-a="openM" data-m="${m}" title="Open ${MN[m]} report">${n}</button></th>`).join('')}<th>Year</th></tr></thead><tbody>${rows||'<tr><td>No expenses yet</td></tr>'}</tbody>
   <tfoot><tr><td>Total</td>${mt.map(v=>`<td>${v?money(v):'–'}</td>`).join('')}<td>${money(sum(yp))}</td></tr></tfoot></table></div>`;
